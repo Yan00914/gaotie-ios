@@ -1,0 +1,21 @@
+name: GaotieSimulator
+options:
+  bundleIdPrefix: com.yan00914
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  GaotieSimulator:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yan00914.gaotiesimulator
+        PRODUCT_NAME: 高铁模拟器
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGNING_ALLOWED: NO
