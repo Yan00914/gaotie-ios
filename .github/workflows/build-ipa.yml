@@ -32,8 +32,8 @@ jobs:
 
       - name: Package unsigned IPA
         run: |
-          APP_PATH="$RUNNER_TEMP/GaotieSimulator.xcarchive/Products/Applications/GaotieSimulator.app"
-          test -d "$APP_PATH"
+          APP_PATH="$(find "$RUNNER_TEMP/GaotieSimulator.xcarchive/Products/Applications" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          test -n "$APP_PATH" && test -d "$APP_PATH"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/"
           cd "$RUNNER_TEMP/ipa"
